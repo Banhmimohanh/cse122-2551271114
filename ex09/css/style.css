@@ -1,0 +1,171 @@
+/* ============================================================
+   Bài 09: Hồ sơ cá nhân trực tuyến (CV Online)
+   Sinh viên thực hiện: Nguyễn Văn An
+   ============================================================ */
+
+/* --- Thiết lập chung cho cả trang --- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #eef2f7;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  color: #333;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* --- Khung CV: lưới 2 cột 280px + phần còn lại --- */
+.the-cv {
+  width: 860px;
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 10px 30px rgba(13, 63, 122, 0.15);
+}
+
+/* --- Cột trái: nền xanh chuyển sắc, chữ trắng --- */
+.cot-trai {
+  padding: 32px 20px;
+  text-align: center;
+  color: #ffffff;
+  background: linear-gradient(180deg, #1565c0, #0d3f7a);
+}
+
+/* Avatar tròn vẽ hoàn toàn bằng CSS */
+.avatar {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #1565c0;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.ho-ten {
+  margin: 0 0 4px;
+  font-size: 20px;
+  color: #ffffff;
+}
+
+.chuc-danh {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* Danh sách thông tin liên hệ: căn trái */
+.thong-tin {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  font-size: 13px;
+}
+
+.thong-tin li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.thong-tin .icon {
+  width: 18px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.thong-tin a:hover {
+  text-decoration: underline;
+}
+
+/* --- Cột phải: nội dung chi tiết --- */
+.cot-phai {
+  padding: 24px 28px;
+  background-color: #fbfdff;
+}
+
+.muc {
+  margin-bottom: 18px;
+}
+
+.muc:last-child {
+  margin-bottom: 0;
+}
+
+.cot-phai h3 {
+  margin: 0 0 8px;
+  padding-bottom: 6px;
+  font-size: 16px;
+  color: #1565c0;
+  border-bottom: 2px solid #e3ebf5;
+}
+
+.cot-phai p {
+  margin: 0;
+  color: #444;
+}
+
+/* --- Kỹ năng hiển thị dạng "viên thuốc" --- */
+.ky-nang {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ky-nang li {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: #e8f0fe;
+  color: #1565c0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* --- Liên kết --- */
+.lien-ket {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lien-ket a {
+  color: #1565c0;
+  font-weight: 600;
+}
+
+.lien-ket a:hover {
+  text-decoration: underline;
+}
+
+/* --- Màn hình nhỏ: chuyển về 1 cột --- */
+@media (max-width: 720px) {
+  .the-cv {
+    grid-template-columns: 1fr;
+  }
+}
