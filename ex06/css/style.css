@@ -1,0 +1,91 @@
+* {
+  box-sizing: border-box;
+}
+
+/* Nền toàn trang màu kem ấm */
+body {
+  margin: 0;
+  padding: 32px 16px;
+  background-color: #FAF3E0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #333333;
+}
+
+/* Khung nội dung căn giữa trang */
+.khung-trang {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+/* Tiêu đề chính màu cam đậm, căn giữa */
+h1 {
+  color: #E65100;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  text-align: center;
+  margin: 0 0 24px 0;
+}
+
+/* Bố cục 2 cột: cột ảnh 220px và cột bảng chiếm phần còn lại */
+.bo-cuc {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Ảnh minh họa bên trái */
+.anh-minh-hoa {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Bảng danh sách món ăn */
+table {
+  width: 100%;
+  background-color: #FFFFFF;
+  border-collapse: collapse;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Hàng tiêu đề bảng */
+thead th {
+  background-color: #E65100;
+  color: #FFFFFF;
+  font-weight: bold;
+  padding: 9px 12px;
+  text-align: left;
+}
+
+/* Cột STT rộng 60px và căn giữa */
+.cot-stt,
+tbody td:first-child {
+  width: 60px;
+  text-align: center;
+}
+
+/* Các ô dữ liệu ngăn cách bằng đường kẻ ngang mảnh */
+tbody td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #E0D6C2;
+  text-align: left;
+}
+
+/* Tô màu nền xen kẽ cho dòng lẻ và dòng chẵn */
+tbody tr:nth-child(odd) {
+  background-color: #FFFFFF;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #FDF8EF;
+}
+
+/* Tự động xếp dọc 1 cột trên màn hình nhỏ */
+@media (max-width: 600px) {
+  .bo-cuc {
+    grid-template-columns: 1fr;
+  }
+}
