@@ -1,0 +1,93 @@
+/* ===== Bài 07: Trang quảng cáo Double Rich ===== */
+
+/* Toàn trang: nền xám nhạt để khung quảng cáo trắng nổi lên */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #EDEDED;
+    color: #333333;
+    margin: 0;
+    padding: 30px 15px;
+}
+
+/* Khung quảng cáo: rộng 860px, căn giữa, có bóng đổ */
+.khung-km {
+    width: 860px;
+    max-width: 100%;
+    margin: 0 auto;
+    background-color: #FFFFFF;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Đại tiêu đề chính */
+header {
+    background-color: #C8102E;
+    color: #FFFFFF;
+    padding: 14px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+/* Đại tiêu đề phụ */
+.dai-phu {
+    background-color: #FBE3E8;
+    color: #C8102E;
+    font-weight: 700;
+    padding: 7px;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+/* Thân trang: lưới 2 cột, cột ở giữa rộng 1px để làm đường kẻ dọc */
+.noi-dung {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 0 24px;
+    padding: 22px 28px 28px;
+}
+
+/* Đường kẻ dọc phân cách hai cột */
+.vach-ngan {
+    background-color: #DDDDDD;
+}
+
+/* Nội dung từng cột */
+.cot {
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+/* Tiêu đề nhỏ trong mỗi mục */
+.cot h3 {
+    color: #C8102E;
+    font-size: 15px;
+    margin: 0 0 6px;
+}
+
+/* Ảnh sản phẩm nổi ở góc phải cột 1 */
+.anh-noi {
+    float: right;
+    width: 150px;
+    margin: 0 0 10px 14px;
+    border: 1px solid #EEEEEE;
+}
+
+/* Danh sách chung */
+.cot ul,
+.cot ol {
+    margin: 0 0 16px 0;
+    padding-left: 20px;
+}
+
+/* Gạch đầu dòng kiểu ô vuông cho danh sách */
+.cot ul {
+    list-style-type: square;
+}
+
+/* Danh sách giải thưởng */
+.ds-giai li {
+    margin-bottom: 8px;
+}
