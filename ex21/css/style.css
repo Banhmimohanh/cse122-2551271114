@@ -1,0 +1,197 @@
+/* ===== Bài 21: Bố cục cổng thông tin 4 vùng với CSS Grid Areas ===== */
+
+/* Toàn trang */
+body {
+    margin: 0;
+    padding: 16px;
+    background-color: #f4f4f4;
+    color: #222222;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+/* Khung bố cục: 3 cột (menu 200px - nội dung - quảng cáo 200px) */
+.khung {
+    display: grid;
+    grid-template-columns: 200px 1fr 200px;
+    grid-template-areas:
+        "banner banner banner"
+        "menu   main   qc";
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+/* ----- Vùng 1: Banner ----- */
+.banner {
+    grid-area: banner;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background-color: #C62828;
+    background-image: url("../images/Nen_banner.jpg");
+    background-repeat: repeat-x;
+}
+
+.banner .logo {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+}
+
+.banner h1 {
+    margin: 0;
+    font-size: 18px;
+    color: #ffffff;
+}
+
+/* ----- Vùng 2: Menu dọc bên trái ----- */
+.menu {
+    grid-area: menu;
+    min-height: 320px;
+    background: linear-gradient(to bottom, #C62828, #8E0000);
+}
+
+.menu ul {
+    margin: 0;
+    padding: 12px 0;
+    list-style: none;
+}
+
+.menu li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.menu a {
+    display: block;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.menu a:hover {
+    background-color: rgba(0, 0, 0, 0.25);
+    text-decoration: underline;
+}
+
+/* ----- Vùng 3: Nội dung chính ----- */
+.main {
+    grid-area: main;
+    padding: 16px 20px;
+}
+
+.main h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    color: #1c4f8b;
+}
+
+/* Danh sách bài tập: dải nền vàng nhạt */
+.bai-tap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 0 0 18px;
+    padding: 8px 14px;
+    list-style: none;
+    background-color: #fff6b8;
+    border: 1px solid #e6d27a;
+}
+
+.bai-tap a {
+    color: #1c4f8b;
+    text-decoration: none;
+}
+
+.bai-tap a:hover {
+    text-decoration: underline;
+}
+
+/* Dòng hướng dẫn "Thử thách trang web..." */
+.de-bai {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: #444444;
+}
+
+/* Khung nội dung mẫu cần tạo */
+.trang-mau {
+    width: 300px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 14px;
+    text-align: center;
+    border: 1px solid #bbbbbb;
+    background-color: #ffffff;
+}
+
+.trang-mau p {
+    margin: 0 0 8px;
+}
+
+.trang-mau .dong-1 {
+    font-weight: bold;
+    color: #1c4f8b;
+}
+
+.trang-mau .dong-2 {
+    font-size: 13px;
+    color: #555555;
+}
+
+/* ----- Vùng 4: Quảng cáo bên phải ----- */
+.qc {
+    grid-area: qc;
+    padding: 14px 10px;
+    background-color: #f1f1f1;
+    border-left: 1px solid #dddddd;
+}
+
+.muc-qc {
+    margin-bottom: 14px;
+    text-align: center;
+}
+
+.muc-qc img {
+    display: block;
+    width: 160px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 4px;
+    border: 1px solid #cccccc;
+}
+
+.muc-qc p {
+    margin: 0;
+    font-size: 12px;
+    color: #666666;
+}
+
+/* ----- Màn hình nhỏ: gộp 4 vùng thành 1 cột ----- */
+@media (max-width: 760px) {
+    .khung {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "banner"
+            "menu"
+            "main"
+            "qc";
+    }
+
+    .banner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .menu {
+        min-height: 0;
+    }
+
+    .qc {
+        border-left: none;
+        border-top: 1px solid #dddddd;
+    }
+}

@@ -1,0 +1,34 @@
+/* ===== Bài 26: Form đăng ký CLB Lập trình Web với Bootstrap ===== */
+
+/* Nền xám nhẹ cho cả trang để thẻ trắng nổi bật */
+body {
+    background-color: #eef1f4;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Thẻ biểu mẫu: rộng tối đa 720px và nằm giữa trang */
+.card {
+    max-width: 720px;
+    margin: 0 auto;
+    border: 1px solid #dee2e6;
+}
+
+/* Tiêu đề thẻ căn giữa cho giống hình mẫu */
+.card-header {
+    text-align: center;
+}
+
+/* Nhãn của các ô nhập có khoảng cách dưới chuẩn Bootstrap */
+.form-label {
+    margin-bottom: 0.5rem;
+}
+
+/* Nút chọn đơn nằm cùng một hàng, có khoảng cách đều */
+.form-check-inline {
+    margin-right: 1.5rem;
+}
+
+/* Ô nhập nhiều dòng không cho kéo giãn tự do */
+textarea.form-control {
+    resize: vertical;
+}

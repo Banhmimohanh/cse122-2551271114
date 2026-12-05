@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 17 - Kiểm tra dữ liệu biểu mẫu bằng JavaScript</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Khung biểu mẫu đăng ký tài khoản -->
+    <form class="the-dk" id="formDangKy">
+
+        <h1>Đăng ký tài khoản</h1>
+        <p class="mo-ta">Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
+
+        <!-- Ô 1: Họ và tên -->
+        <div class="nhom">
+            <label for="hoTen">Họ và tên</label>
+            <input type="text" id="hoTen" placeholder="Nguyễn Văn An">
+            <p class="thong-bao" id="thongBaoHoTen"></p>
+        </div>
+
+        <!-- Ô 2: Email -->
+        <div class="nhom">
+            <label for="email">Email</label>
+            <input type="text" id="email" placeholder="an.v@tlu.edu.vn">
+            <p class="thong-bao" id="thongBaoEmail"></p>
+        </div>
+
+        <!-- Ô 3: Mật khẩu -->
+        <div class="nhom">
+            <label for="matKhau">Mật khẩu</label>
+            <input type="password" id="matKhau" placeholder="Tối thiểu 6 ký tự">
+            <p class="thong-bao" id="thongBaoMatKhau"></p>
+        </div>
+
+        <!-- Ô 4: Xác nhận mật khẩu -->
+        <div class="nhom">
+            <label for="xacNhan">Xác nhận mật khẩu</label>
+            <input type="password" id="xacNhan" placeholder="Nhập lại mật khẩu">
+            <p class="thong-bao" id="thongBaoXacNhan"></p>
+        </div>
+
+        <button type="submit">Đăng ký</button>
+
+        <!-- Thông báo chung sau khi bấm Đăng ký -->
+        <p class="thong-bao-chung" id="thongBaoChung"></p>
+
+    </form>
+
+    <!-- Nạp mã JavaScript trước thẻ đóng </body> -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>

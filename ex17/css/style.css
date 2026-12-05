@@ -1,0 +1,120 @@
+/* ===== Bài 17: Kiểm tra dữ liệu biểu mẫu bằng JavaScript ===== */
+
+/* Toàn trang: nền xám rất nhạt, chữ màu tối */
+body {
+    margin: 0;
+    padding: 40px 16px;
+    background-color: #f7f7fa;
+    color: #1f2937;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Khung biểu mẫu: rộng 560px, nền trắng, bo góc 12px, có đổ bóng */
+.the-dk {
+    width: 560px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 24px;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+/* Tiêu đề và dòng mô tả */
+.the-dk h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    color: #c2410c;
+}
+
+.mo-ta {
+    margin: 0 0 20px;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* Mỗi nhóm gồm: nhãn + ô nhập + dòng thông báo */
+.nhom {
+    margin-bottom: 14px;
+}
+
+.nhom label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Ô nhập mặc định */
+.nhom input {
+    width: 100%;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    font-size: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: #ffffff;
+    outline: none;
+}
+
+/* Ô nhập ở trạng thái lỗi: viền đỏ, nền hồng nhạt */
+.nhom input.loi {
+    border: 2px solid #dc2626;
+    background-color: #fef2f2;
+}
+
+/* Ô nhập ở trạng thái hợp lệ: viền xanh lá */
+.nhom input.ok {
+    border: 2px solid #16a34a;
+    background-color: #ffffff;
+}
+
+/* Dòng thông báo dưới mỗi ô nhập */
+.thong-bao {
+    min-height: 18px;
+    margin: 6px 0 0;
+    font-size: 13px;
+}
+
+.thong-bao.loi {
+    color: #dc2626;
+}
+
+.thong-bao.ok {
+    color: #16a34a;
+}
+
+/* Nút Đăng ký: nền cam đậm, chữ trắng, rộng 100% */
+.the-dk button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: #c2410c;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.the-dk button:hover {
+    background-color: #a8370a;
+}
+
+/* Thông báo chung sau khi bấm nút */
+.thong-bao-chung {
+    min-height: 20px;
+    margin: 12px 0 0;
+    text-align: center;
+    font-size: 14px;
+}
+
+.thong-bao-chung.ok {
+    color: #16a34a;
+}
+
+.thong-bao-chung.loi {
+    color: #dc2626;
+}

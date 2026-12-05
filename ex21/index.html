@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 21 - Bố cục cổng thông tin 4 vùng với CSS Grid Areas</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Khung bố cục 4 vùng: banner / menu / main / qc -->
+    <div class="khung">
+
+        <!-- Vùng 1: Banner chạy suốt 3 cột -->
+        <header class="banner">
+            <img class="logo" src="images/LogoTT.gif" alt="Logo Trung Tâm Tin học">
+            <h1>Hệ thống bài tập Lập trình Web</h1>
+        </header>
+
+        <!-- Vùng 2: Menu dọc bên trái -->
+        <nav class="menu">
+            <ul>
+                <li><a href="#">Ngôn ngữ HTML</a></li>
+                <li><a href="#">Ngôn ngữ JavaScript</a></li>
+                <li><a href="#">Các đối tượng trong JavaScript</a></li>
+                <li><a href="#">CSS và bố cục hiện đại</a></li>
+            </ul>
+        </nav>
+
+        <!-- Vùng 3: Nội dung chính -->
+        <main class="main">
+            <h2>Bài tập HTML cơ bản</h2>
+
+            <ul class="bai-tap">
+                <li><a href="#">Đoạn văn</a></li>
+                <li><a href="#">Phân tích chuỗi</a></li>
+                <li><a href="#">Tính toán</a></li>
+            </ul>
+
+            <p class="de-bai">Thử thách trang web có nội dung như sau:</p>
+
+            <div class="trang-mau">
+                <p class="dong-1">Trung Tâm Tin học - ĐH KHTN</p>
+                <p class="dong-2">Chào mừng các bạn đến với ngôn ngữ HTML.</p>
+            </div>
+        </main>
+
+        <!-- Vùng 4: Quảng cáo bên phải -->
+        <aside class="qc">
+            <div class="muc-qc">
+                <img src="images/Qcao01.gif" alt="Quảng cáo 1">
+                <p>Quảng cáo 1</p>
+            </div>
+            <div class="muc-qc">
+                <img src="images/Qcao02.gif" alt="Quảng cáo 2">
+                <p>Quảng cáo 2</p>
+            </div>
+        </aside>
+
+    </div>
+
+</body>
+</html>

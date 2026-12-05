@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 22 - Chuyển đổi giao diện Sáng / Tối với CSS Variables &amp; JS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Thanh đầu trang: tiêu đề bên trái, nút gạt bên phải -->
+    <header class="thanh-dau">
+        <h1 class="tieu-de">Chế độ Tối / Sáng</h1>
+
+        <!-- Nút gạt hình viên thuốc: bấm vào để đổi chế độ -->
+        <button type="button" class="cong-gat" id="congGat" aria-label="Chuyển đổi chế độ Tối / Sáng" aria-pressed="false">
+            <span class="cham"></span>
+        </button>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="noi-dung">
+
+        <section class="the">
+            <h2>Biến CSS (CSS Variables)</h2>
+            <p>Toàn bộ màu sắc được khai báo trong <code>:root</code> và ghi đè bằng class <code>.toi</code>.</p>
+        </section>
+
+        <section class="the">
+            <h2>Chuyển đổi bằng JavaScript</h2>
+            <p>Nút gạt thêm/bớt class <code>.toi</code> trên <code>&lt;body&gt;</code> — mọi thành phần đổi màu.</p>
+        </section>
+
+        <section class="the">
+            <h2>Chuyển màu mượt</h2>
+            <p>Dùng <code>transition</code> để màu nền và chữ chuyển dần, không bị giật.</p>
+        </section>
+
+        <!-- Dòng ghi chú cho biết chế độ đang bật (JavaScript cập nhật lại) -->
+        <p class="ghi-chu" id="ghiChu">Đây là giao diện minh hoạ cho chế độ Sáng (đang bật).</p>
+
+    </main>
+
+    <!-- Nạp mã JavaScript trước thẻ đóng </body> -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
