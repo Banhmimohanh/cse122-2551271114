@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 20 - Phòng thí nghiệm hiệu ứng ảnh với CSS3 &amp; SVG Filter</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="khung-bai">
+        <h1>Phòng thí nghiệm hiệu ứng ảnh</h1>
+
+        <div class="khung-anh">
+            <img id="anh-mau" class="hieu-ung-gray" src="images/hoahong.gif" alt="Hoa hồng đỏ">
+            <p class="chu">Special For You</p>
+        </div>
+
+        <div class="thanh-nut">
+            <button type="button" class="nut-hieu-ung active" data-hieu-ung="gray">Gray</button>
+            <button type="button" class="nut-hieu-ung" data-hieu-ung="xray">Xray</button>
+            <button type="button" class="nut-hieu-ung" data-hieu-ung="invert">Invert</button>
+            <button type="button" class="nut-hieu-ung" data-hieu-ung="fliph">FlipH</button>
+            <button type="button" class="nut-hieu-ung" data-hieu-ung="flipv">FlipV</button>
+            <button type="button" class="nut-hieu-ung" data-hieu-ung="glow">Glow</button>
+            <button type="button" class="nut-hieu-ung" data-hieu-ung="shadow">Shadow</button>
+            <button type="button" class="nut-hieu-ung" data-hieu-ung="bold-shadow">Bold Shadow</button>
+            <button type="button" class="nut-hieu-ung" data-hieu-ung="drop-shadow">DropShadow</button>
+            <button type="button" class="nut-hieu-ung" data-hieu-ung="blur">Blur</button>
+            <button type="button" class="nut-hieu-ung" data-hieu-ung="wave">Wave</button>
+            <button type="button" class="nut-hieu-ung" data-hieu-ung="mask">Mask</button>
+            <button type="button" class="nut-hieu-ung" data-hieu-ung="alpha">Alpha</button>
+        </div>
+    </main>
+
+    <svg width="0" height="0" aria-hidden="true" focusable="false">
+        <filter id="song">
+            <feTurbulence type="turbulence" baseFrequency="0.012 0.045" numOctaves="2" seed="3" result="nhieu"></feTurbulence>
+            <feDisplacementMap in="SourceGraphic" in2="nhieu" scale="18" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+        </filter>
+    </svg>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

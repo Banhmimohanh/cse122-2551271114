@@ -1,0 +1,140 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 32px 16px;
+    background-color: #eef1f4;
+    font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
+    color: #1f2937;
+}
+
+.khung-bai {
+    width: 820px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+h1 {
+    margin: 0 0 18px;
+    text-align: center;
+    font-size: 24px;
+    color: #1c2226;
+}
+
+.khung-anh {
+    position: relative;
+    overflow: hidden;
+    padding: 26px 20px 18px;
+    background-color: #1c2226;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.khung-anh img {
+    display: block;
+    width: 340px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 8px;
+    transition: filter 0.45s ease, transform 0.45s ease, opacity 0.45s ease;
+}
+
+.chu {
+    margin: 14px 0 0;
+    font-size: 30px;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #b8860b, #ffe680, #c49a1a, #fff3b0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.thanh-nut {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.nut-hieu-ung {
+    padding: 8px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.nut-hieu-ung:hover {
+    border-color: #0d6efd;
+    color: #0d6efd;
+}
+
+.nut-hieu-ung.active {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+    color: #ffffff;
+}
+
+/* 13 hiệu ứng ảnh */
+.hieu-ung-gray {
+    filter: grayscale(1);
+}
+
+.hieu-ung-xray {
+    filter: invert(1) grayscale(0.6);
+}
+
+.hieu-ung-invert {
+    filter: invert(0.85);
+}
+
+.hieu-ung-fliph {
+    transform: scaleX(-1);
+}
+
+.hieu-ung-flipv {
+    transform: scaleY(-1);
+}
+
+.hieu-ung-glow {
+    filter: drop-shadow(0 0 10px #ffe680) drop-shadow(0 0 22px #ffcc33);
+}
+
+.hieu-ung-shadow {
+    filter: drop-shadow(6px 6px 4px rgba(0, 0, 0, 0.65));
+}
+
+.hieu-ung-bold-shadow {
+    filter: drop-shadow(10px 10px 2px rgba(0, 0, 0, 0.85));
+}
+
+.hieu-ung-drop-shadow {
+    filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.55));
+}
+
+.hieu-ung-blur {
+    filter: blur(3px);
+}
+
+.hieu-ung-wave {
+    filter: url("#song");
+}
+
+.hieu-ung-mask {
+    filter: opacity(0.35) saturate(1.6);
+}
+
+.hieu-ung-alpha {
+    filter: opacity(0.55);
+}

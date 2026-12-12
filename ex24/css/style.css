@@ -1,0 +1,146 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 44px 16px;
+    background-color: #f5f6fb;
+    font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
+    color: #1f2937;
+}
+
+.khung-bai {
+    width: 1000px;
+    max-width: 100%;
+    margin: 0 auto;
+    text-align: center;
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    color: #111827;
+}
+
+.mo-ta {
+    margin: 0 0 32px;
+    color: #6b7280;
+    font-size: 15px;
+}
+
+.bang-gia {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+.plan {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 22px 26px;
+    background-color: #ffffff;
+    border: 2px solid #e5e7eb;
+    border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+    text-align: left;
+}
+
+.plan .nhan {
+    margin: 0 0 6px;
+    color: #6b7280;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.plan h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    color: #111827;
+}
+
+.gia {
+    margin: 0 0 18px;
+    font-size: 30px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.gia span {
+    font-size: 14px;
+    font-weight: 500;
+    color: #6b7280;
+}
+
+.quyen-loi {
+    flex: 1;
+    margin: 0 0 22px;
+    padding: 0;
+    list-style: none;
+}
+
+.quyen-loi li {
+    position: relative;
+    padding: 7px 0 7px 24px;
+    font-size: 15px;
+    color: #374151;
+    border-bottom: 1px dashed #eef1f6;
+}
+
+.quyen-loi li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    color: #4f46e5;
+    font-weight: 700;
+}
+
+.nut-goi {
+    width: 100%;
+    padding: 11px 16px;
+    border: 2px solid #4f46e5;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #4f46e5;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nut-goi:hover {
+    background-color: #eef2ff;
+}
+
+.nut-noi-bat {
+    background-color: #4f46e5;
+    color: #ffffff;
+}
+
+.nut-noi-bat:hover {
+    background-color: #4338ca;
+}
+
+/* Gói giữa được làm nổi bật */
+.plan.hot {
+    border-color: #4f46e5;
+    transform: translateY(-10px);
+    box-shadow: 0 16px 32px rgba(79, 70, 229, 0.22);
+}
+
+.plan.hot .nhan {
+    color: #4f46e5;
+}
+
+@media (max-width: 768px) {
+    .bang-gia {
+        grid-template-columns: 1fr;
+    }
+
+    .plan.hot {
+        transform: none;
+    }
+}
