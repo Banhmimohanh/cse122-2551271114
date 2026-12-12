@@ -1,0 +1,18 @@
+.table {
+  min-width: 700px;
+}
+thead[data-bs-theme='dark'] th {
+  background-color: #212529;
+  color: white;
+}
+.table-responsive {
+  max-width: 100%;
+}
+@media (max-width: 480px) {
+  .pagination {
+    --bs-pagination-padding-x: 0.55rem;
+  }
+  .card-body.p-7 {
+    padding-inline: 1rem;
+  }
+}
