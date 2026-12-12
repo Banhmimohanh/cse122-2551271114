@@ -1,74 +1,92 @@
-/* ===== Bài 14: Trang chuyên đề "6 Kỳ quan thiên nhiên Việt Nam" ===== */
+* {
+  box-sizing: border-box;
+}
 
-/* Toàn trang */
 body {
-    margin: 0;
-    padding-bottom: 24px;
-    background-color: #f7f7f7;
-    color: #1f2937;
-    font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #222;
+  background: #fafcf9;
 }
 
-/* Dải tiêu đề: nền xanh lá đậm, chữ vàng tươi, căn giữa */
-header {
-    padding: 18px;
-    background-color: #2E7D32;
-    color: #FFEB3B;
-    text-align: center;
+/* Dải tiêu đề xanh lá, chữ vàng */
+.dau-trang {
+  background: #2E7D32;
+  padding: 18px;
+  text-align: center;
 }
 
-header h1 {
-    margin: 0;
-    font-size: 20px;
+.dau-trang h1 {
+  margin: 0;
+  color: #FFEB3B;
+  font-size: 28px;
+  letter-spacing: 0.5px;
 }
 
-/* Đoạn dẫn nhập: chữ xanh đậm, in nghiêng, có đường kẻ bên dưới */
+/* Đoạn dẫn nhập xanh đậm, in nghiêng, kẻ ngăn cách bên dưới */
 .dan-nhap {
-    margin: 0;
-    padding: 14px 24px;
-    color: #1b5e20;
-    font-style: italic;
-    font-size: 14px;
-    background-color: #ffffff;
-    border-bottom: 1px solid #c8e6c9;
+  margin: 0;
+  padding: 14px 24px;
+  color: #1b5e20;
+  font-style: italic;
+  line-height: 1.6;
+  border-bottom: 1px solid #e0e6df;
+  background: #ffffff;
 }
 
-/* Lưới 3 cột x 2 hàng cho 6 kỳ quan */
+/* Lưới 3 cột × 2 hàng cho 6 thẻ kỳ quan */
 .luoi-ky-quan {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    padding: 20px 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 20px 24px;
 }
 
 /* Mỗi thẻ kỳ quan */
 .the {
-    background-color: #ffffff;
-    border: 1px solid #e0e7df;
-    border-bottom: 3px solid #2E7D32;
-    border-radius: 8px;
-    overflow: hidden;   /* để ảnh bo tròn theo khung */
+  background: #ffffff;
+  border: 1px solid #e0e6df;
+  border-radius: 8px;
+  overflow: hidden;
 }
 
-/* Ảnh trong thẻ: cao 150px, tự cắt cho đều nhau */
 .the img {
-    display: block;
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-bottom: 3px solid #2E7D32;
 }
 
-/* Tên kỳ quan: in đậm, màu xanh lá */
 .the h2 {
-    margin: 10px 12px 6px;
-    font-size: 14px;
-    color: #2E7D32;
+  margin: 0;
+  padding: 12px 14px 6px;
+  color: #1b5e20;
+  font-size: 18px;
 }
 
-/* Đoạn mô tả dưới tên */
 .the p {
-    margin: 0 12px 12px;
-    font-size: 13px;
-    line-height: 1.45;
-    color: #4b5563;
+  margin: 0;
+  padding: 0 14px 14px;
+  color: #444;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* Responsive: 2 cột ở màn hình vừa, 1 cột ở màn hình nhỏ */
+@media (max-width: 900px) {
+  .luoi-ky-quan {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .luoi-ky-quan {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .dau-trang h1 {
+    font-size: 22px;
+  }
 }

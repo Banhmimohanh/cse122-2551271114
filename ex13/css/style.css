@@ -1,0 +1,90 @@
+/* Bài 13 — Đồng hồ số điện tử thời gian thực */
+
+:root {
+  --page-bg: #eef0f3;
+  --clock-bg: #000000;
+  --card-bg: #ffffff;
+  --greeting-color: #c62828;
+  --shadow: rgba(15, 23, 42, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  display: grid;
+  place-items: center;
+  background: var(--page-bg);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.page {
+  width: min(780px, 100%);
+  display: grid;
+  gap: 18px;
+}
+
+.clock-panel {
+  padding: clamp(18px, 4vw, 36px);
+  background: var(--clock-bg);
+  border-radius: 18px;
+  box-shadow: 0 18px 40px var(--shadow);
+}
+
+.clock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 1vw, 10px);
+}
+
+.digit,
+.colon {
+  display: block;
+  width: auto;
+  height: clamp(72px, 14vw, 132px);
+}
+
+.colon.is-hidden {
+  visibility: hidden;
+}
+
+.greeting-card {
+  padding: clamp(22px, 5vw, 40px);
+  background: var(--card-bg);
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+.greeting {
+  margin: 0;
+  color: var(--greeting-color);
+  font-family: "Times New Roman", Times, serif;
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+@media (max-width: 420px) {
+  .clock-panel {
+    padding: 14px 10px;
+  }
+
+  .clock {
+    gap: 2px;
+  }
+
+  .digit,
+  .colon {
+    height: 64px;
+  }
+}
