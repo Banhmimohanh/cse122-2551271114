@@ -1,0 +1,12 @@
+# Hệ điều hành / trình soạn thảo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Phụ thuộc và kết quả build (nếu có dùng công cụ ngoài)
+node_modules/
+dist/
+
+# Biến môi trường cục bộ
+.env
+.env.local
