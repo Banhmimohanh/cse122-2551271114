@@ -33,15 +33,18 @@ header {
 header h1 {
     margin: 0 0 6px;
     font-size: 26px;
+    line-height: 1.2;
 }
 
 .mo-ta {
-    margin: 0;
+    max-width: 52ch;
+    margin: 0 auto;
     font-size: 14px;
+    line-height: 1.5;
     color: var(--mau-chu-mo);
 }
 
-/* Lưới 3 cột x 2 hàng, khoảng cách 18px */
+/* Lưới mặc định 3 cột, khoảng cách 18px */
 .luoi-anh {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -69,4 +72,17 @@ figcaption {
     padding: 10px 12px;
     font-size: 13px;
     color: var(--mau-chu-mo);
+}
+
+/* Thu hẹp lưới để ảnh và chú thích dễ xem trên màn hình nhỏ. */
+@media (max-width: 800px) {
+    .luoi-anh {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    .luoi-anh {
+        grid-template-columns: 1fr;
+    }
 }
