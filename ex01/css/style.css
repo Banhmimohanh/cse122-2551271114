@@ -1,9 +1,31 @@
 /* ===== Bài 01: Trang thơ "Bốn Mùa" ===== */
 
-/* Độ đệm dùng chung cho tiêu đề và phần nội dung bài thơ */
+/* Bảng màu và độ đệm dùng chung cho cả trang */
 :root {
     --card-pad-x: 24px;
     --card-pad-y: 24px;
+
+    /* Màu theo đề bài */
+    --poem-bg: #FFFDE7;
+    --title-bg: #FFD9E6;
+    --red: #D40000;
+    --blue: #0033CC;
+
+    /* Màu phụ trợ để chữ và viền luôn đọc được */
+    --page-bg: #ffffff;
+    --card-border: #9E9E9E;
+}
+
+/* Chế độ tối: giữ nguyên bố cục, chỉ đổi bảng màu cho dễ đọc */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --poem-bg: #2A2718;
+        --title-bg: #4A1F2E;
+        --red: #FF8A8A;
+        --blue: #9DC0FF;
+        --page-bg: #121212;
+        --card-border: #5F5F5F;
+    }
 }
 
 /* Toàn trang: dùng Flexbox để căn khung thơ ra giữa màn hình */
@@ -17,7 +39,12 @@ body {
     justify-content: center;
     align-items: center;
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #ffffff;
+    background-color: var(--page-bg);
+}
+
+/* Phần nội dung chính: giữ khung thơ nằm giữa và không đổi bề rộng */
+main {
+    width: 100%;
 }
 
 /* Khung bài thơ: co giãn theo màn hình, tối đa 640px tính cả viền và padding */
@@ -25,9 +52,10 @@ body {
     box-sizing: border-box;
     width: 100%;
     max-width: 640px;
+    margin-inline: auto;
     padding: var(--card-pad-y) 0;
-    background-color: #FFFDE7;
-    border: 1px solid #9E9E9E;
+    background-color: var(--poem-bg);
+    border: 1px solid var(--card-border);
     text-align: center;
 }
 
@@ -35,8 +63,8 @@ body {
 .poem-card h1 {
     box-sizing: border-box;
     width: 100%;
-    color: #D40000;
-    background-color: #FFD9E6;
+    color: var(--red);
+    background-color: var(--title-bg);
     font-size: 26px;
     font-weight: bold;
     padding: 6px var(--card-pad-x);
@@ -48,9 +76,14 @@ body {
     padding: 0 var(--card-pad-x);
 }
 
+/* Khổ thơ: mỗi khổ là một section, giữ nguyên cách trình bày cũ */
+.stanza {
+    display: block;
+}
+
 /* Khổ thơ 1 và khổ thơ 3: chữ màu xanh dương */
 .stanza-blue {
-    color: #0033CC;
+    color: var(--blue);
     font-style: italic;
     line-height: 1.7;
     margin: 12px 0;
@@ -58,7 +91,7 @@ body {
 
 /* Khổ thơ 2: chữ màu đỏ */
 .stanza-red {
-    color: #D40000;
+    color: var(--red);
     font-style: italic;
     line-height: 1.7;
     margin: 12px 0;
@@ -68,7 +101,7 @@ body {
 .poem-content hr {
     width: 55%;
     border: none;
-    border-top: 1px solid #0033CC;
+    border-top: 1px solid var(--blue);
     margin: 14px auto;
 }
 
