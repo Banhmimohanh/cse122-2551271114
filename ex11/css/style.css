@@ -1,11 +1,19 @@
 /* ===== Bài 11: Thư viện ảnh danh thắng Việt Nam ===== */
 
+/* Bảng màu dùng chung */
+:root {
+    --mau-nen: #0F172A;
+    --mau-chu: #E2E8F0;
+    --mau-chu-mo: #94A3B8;
+    --mau-nen-the: #1E293B;
+}
+
 /* Toàn trang: nền tối, chữ sáng */
 body {
     margin: 0;
     padding: 32px 16px;
-    background-color: #0F172A;
-    color: #E2E8F0;
+    background-color: var(--mau-nen);
+    color: var(--mau-chu);
     font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -30,7 +38,7 @@ header h1 {
 .mo-ta {
     margin: 0;
     font-size: 14px;
-    color: #94A3B8;
+    color: var(--mau-chu-mo);
 }
 
 /* Lưới 3 cột x 2 hàng, khoảng cách 18px */
@@ -43,7 +51,7 @@ header h1 {
 /* Khung từng ảnh: xoá lề mặc định 40px của figure */
 figure {
     margin: 0;
-    background-color: #1E293B;
+    background-color: var(--mau-nen-the);
     border-radius: 10px;
     overflow: hidden;   /* để ảnh bo tròn theo khung */
 }
@@ -60,5 +68,5 @@ figure img {
 figcaption {
     padding: 10px 12px;
     font-size: 13px;
-    color: #94A3B8;
+    color: var(--mau-chu-mo);
 }
