@@ -1,9 +1,16 @@
 /* ===== Bài 01: Trang thơ "Bốn Mùa" ===== */
 
+/* Độ đệm dùng chung cho tiêu đề và phần nội dung bài thơ */
+:root {
+    --card-pad-x: 24px;
+    --card-pad-y: 24px;
+}
+
 /* Toàn trang: dùng Flexbox để căn khung thơ ra giữa màn hình */
 body {
     margin: 0;
     padding: 25px;
+    box-sizing: border-box;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -13,27 +20,36 @@ body {
     background-color: #ffffff;
 }
 
-/* Khung bài thơ */
-.khung-tho {
-    width: 640px;
-    padding: 24px;
+/* Khung bài thơ: co giãn theo màn hình, tối đa 640px tính cả viền và padding */
+.poem-card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 640px;
+    padding: var(--card-pad-y) 0;
     background-color: #FFFDE7;
     border: 1px solid #9E9E9E;
     text-align: center;
 }
 
-/* Tiêu đề bài thơ */
-.khung-tho h1 {
+/* Tiêu đề bài thơ: nền hồng phủ kín chiều ngang trong lòng khung */
+.poem-card h1 {
+    box-sizing: border-box;
+    width: 100%;
     color: #D40000;
     background-color: #FFD9E6;
     font-size: 26px;
     font-weight: bold;
-    padding: 6px 0;
+    padding: 6px var(--card-pad-x);
     margin: 0 0 20px 0;
 }
 
+/* Phần nội dung bài thơ: nhận đệm ngang thay cho khung */
+.poem-content {
+    padding: 0 var(--card-pad-x);
+}
+
 /* Khổ thơ 1 và khổ thơ 3: chữ màu xanh dương */
-.kho-xanh {
+.stanza-blue {
     color: #0033CC;
     font-style: italic;
     line-height: 1.7;
@@ -41,7 +57,7 @@ body {
 }
 
 /* Khổ thơ 2: chữ màu đỏ */
-.kho-do {
+.stanza-red {
     color: #D40000;
     font-style: italic;
     line-height: 1.7;
@@ -49,9 +65,21 @@ body {
 }
 
 /* Đường kẻ ngăn cách giữa các khổ thơ */
-.khung-tho hr {
+.poem-content hr {
     width: 55%;
     border: none;
     border-top: 1px solid #0033CC;
     margin: 14px auto;
+}
+
+/* Màn hình điện thoại: giảm đệm và lề ngoài cho vừa khổ máy */
+@media (max-width: 480px) {
+    :root {
+        --card-pad-x: 16px;
+        --card-pad-y: 16px;
+    }
+
+    body {
+        padding: 12px;
+    }
 }
