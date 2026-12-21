@@ -41,6 +41,87 @@ jobs:
       - name: Check Out Source Code
         uses: actions/checkout@v4
 
+      # Decide whether this run can actually scan before any Fortify tool is installed or called. Only booleans
+      # are passed in, so this step never receives a Fortify credential and cannot print one.
+      #   fork / Dependabot pull request -> skip: repository secrets are not available to that run
+      #   partial FoD or SSC setup       -> fail: a half-configured scanner must not look green
+      #   both FoD and SSC complete      -> fail: exactly one scan target must be chosen
+      #   exactly one complete setup     -> mode=fod or mode=ssc, and the scan job below runs the real scan
+      #   nothing configured             -> mode=none, reported as "not run" here and in the job summary
+      # A green run with mode=none means "not scanned", never "scanned and clean".
+      - name: Fortify configuration preflight
+        id: fortify-preflight
+        shell: bash
+        env:
+          FOD_READY: ${{ ((secrets.FOD_TENANT != '') && (secrets.FOD_USER != '') && (secrets.FOD_PAT != '')) || ((secrets.FOD_CLIENT_ID != '') && (secrets.FOD_CLIENT_SECRET != '')) }}
+          FOD_ANY: ${{ (secrets.FOD_TENANT != '') || (secrets.FOD_USER != '') || (secrets.FOD_PAT != '') || (secrets.FOD_CLIENT_ID != '') || (secrets.FOD_CLIENT_SECRET != '') }}
+          SSC_READY: ${{ (vars.SSC_URL != '') && (secrets.SSC_TOKEN != '') && (secrets.SC_CLIENT_AUTH_TOKEN != '') && (secrets.DEBRICKED_TOKEN != '') }}
+          SSC_ANY: ${{ (vars.SSC_URL != '') || (secrets.SSC_TOKEN != '') || (secrets.SC_CLIENT_AUTH_TOKEN != '') || (secrets.DEBRICKED_TOKEN != '') }}
+          FORK_PR: ${{ github.event_name == 'pull_request' && ((github.event.pull_request.head.repo.full_name != github.repository) || github.actor == 'dependabot[bot]') }}
+        run: |
+          summary() {
+            printf '%s\n' "$@" >> "$GITHUB_STEP_SUMMARY"
+          }
+
+          # 1. Untrusted pull requests never receive repository secrets, so they must skip instead of failing.
+          if [ "${FORK_PR}" = "true" ]; then
+            echo "mode=none" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Fortify AST scan not run::Pull request from a fork or Dependabot; repository secrets are not available to this run."
+            summary "### Fortify AST scan not run" "" \
+              "This run comes from a fork or Dependabot, so repository secrets are unavailable and no Fortify scan was attempted." \
+              "The scan runs on push to the default branch, on the weekly schedule and on manual dispatch." "" \
+              "This is not a security result."
+            exit 0
+          fi
+
+          # 2. A partial setup is a configuration defect: fail loudly rather than silently skipping.
+          if [ "${FOD_ANY}" = "true" ] && [ "${FOD_READY}" != "true" ]; then
+            echo "mode=none" >> "$GITHUB_OUTPUT"
+            echo "::error title=Fortify on Demand partially configured::Set FOD_TENANT with FOD_USER and FOD_PAT, or set FOD_CLIENT_ID with FOD_CLIENT_SECRET, as repository secrets."
+            summary "### Fortify configuration is incomplete" "" \
+              "Fortify on Demand secrets are partially present, so the scan was not run. A partial setup fails this job on purpose."
+            exit 1
+          fi
+
+          if [ "${SSC_ANY}" = "true" ] && [ "${SSC_READY}" != "true" ]; then
+            echo "mode=none" >> "$GITHUB_OUTPUT"
+            echo "::error title=Fortify SSC partially configured::Set the SSC_URL repository variable together with the SSC_TOKEN, SC_CLIENT_AUTH_TOKEN and DEBRICKED_TOKEN repository secrets."
+            summary "### Fortify configuration is incomplete" "" \
+              "Fortify SSC settings are partially present, so the scan was not run. A partial setup fails this job on purpose."
+            exit 1
+          fi
+
+          # 3. Two complete endpoints cannot both be scanned; make the operator choose one.
+          if [ "${FOD_READY}" = "true" ] && [ "${SSC_READY}" = "true" ]; then
+            echo "mode=none" >> "$GITHUB_OUTPUT"
+            echo "::error title=Fortify configured twice::Both Fortify on Demand and Fortify SSC are fully configured; remove one so the scan target is unambiguous."
+            summary "### Fortify configuration is ambiguous" "" \
+              "Both Fortify on Demand and Fortify SSC are fully configured, so the scan target is ambiguous and no scan was run."
+            exit 1
+          fi
+
+          # 4. Exactly zero or one complete setup remains: record the single mode the scan step reads.
+          if [ "${FOD_READY}" = "true" ]; then
+            echo "mode=fod" >> "$GITHUB_OUTPUT"
+            echo "Fortify on Demand configuration is complete; the SAST/SCA scan will run."
+            exit 0
+          fi
+
+          if [ "${SSC_READY}" = "true" ]; then
+            echo "mode=ssc" >> "$GITHUB_OUTPUT"
+            echo "Fortify SSC configuration is complete; the SAST/SCA scan will run."
+            exit 0
+          fi
+
+          echo "mode=none" >> "$GITHUB_OUTPUT"
+          echo "::notice title=Fortify AST scan not run::No Fortify endpoint or credentials are configured for this repository, so the Fortify scan was not run and no scan result is implied."
+          summary "### Fortify AST scan not run" "" \
+            "No Fortify endpoint or credentials are configured for this repository (no Fortify on Demand secrets, no SSC_URL variable), so the Fortify scan was not run." "" \
+            "To enable the scan, configure either:" "" \
+            "- Fortify on Demand: repository secrets FOD_TENANT plus FOD_USER and FOD_PAT, or FOD_CLIENT_ID and FOD_CLIENT_SECRET." \
+            "- Fortify SSC: the SSC_URL repository variable plus the SSC_TOKEN, SC_CLIENT_AUTH_TOKEN and DEBRICKED_TOKEN repository secrets." "" \
+            "This is not a security result."
+
       # Perform SAST and/or SCA scan via Fortify on Demand/Fortify Hosted/ScanCentral SAST/Debricked. Based on
       # configuration, the Fortify GitHub Action can optionally set up the application version/release, generate
       # job summaries and Pull Request comments, and/or export SAST results to the GitHub code scanning dashboard.
@@ -50,6 +131,9 @@ jobs:
       # documentation at https://github.com/fortify/github-action#readme for more information on the various
       # configuration options and available sub-actions.
       - name: Run Fortify Scan
+        # Run only when the preflight step identified exactly one complete Fortify endpoint. A failed scan fails
+        # this job: there is deliberately no continue-on-error anywhere in this job.
+        if: ${{ steps.fortify-preflight.outputs.mode == 'fod' || steps.fortify-preflight.outputs.mode == 'ssc' }}
         # Specify Fortify GitHub Action version to run. As per GitHub starter workflow requirements, this example
         # uses the commit id corresponding to version 1.6.2. It is recommended to check whether any later releases
         # are available at https://github.com/fortify/github-action/releases. Depending on the amount of stability
@@ -63,14 +147,16 @@ jobs:
         env:
           #############################################################
           ##### Fortify on Demand configuration
-          ##### Remove this section if you're integrating with Fortify Hosted/Software Security Center (see below)
+          ##### Only passed when the preflight step selected FoD (mode == 'fod'); empty otherwise, so the action does
+          ##### not prefer FoD over a configured Fortify Hosted/Software Security Center (see below).
+          ##### FOD_URL is hard-coded to the default AMS instance because this repository has no FoD host variable.
           ### Required configuration
-          FOD_URL: https://ams.fortify.com                 # Must be hardcoded or configured through GitHub variable, not secret
+          FOD_URL: ${{ steps.fortify-preflight.outputs.mode == 'fod' && 'https://ams.fortify.com' || '' }}
           FOD_TENANT: ${{secrets.FOD_TENANT}}              # Either tenant/user/password or client id/secret are required;
           FOD_USER: ${{secrets.FOD_USER}}                  # these should be configured through GitHub secrets.
           FOD_PASSWORD: ${{secrets.FOD_PAT}}
-          # FOD_CLIENT_ID: ${{secrets.FOD_CLIENT_ID}}
-          # FOD_CLIENT_SECRET: ${{secrets.FOD_CLIENT_SECRET}}
+          FOD_CLIENT_ID: ${{secrets.FOD_CLIENT_ID}}
+          FOD_CLIENT_SECRET: ${{secrets.FOD_CLIENT_SECRET}}
           ### Optional configuration
           # FOD_LOGIN_EXTRA_OPTS: --socket-timeout=60s     # Extra 'fcli fod session login' options
           # FOD_RELEASE: MyApp:MyRelease                   # FoD release name, default: <org>/<repo>:<branch>
@@ -97,9 +183,9 @@ jobs:
 
           #############################################################
           ##### Fortify Hosted / Software Security Center & ScanCentral
-          ##### Remove this section if you're integrating with Fortify on Demand (see above)
+          ##### Only passed when the preflight step selected SSC (mode == 'ssc').
           ### Required configuration
-          SSC_URL: ${{vars.SSC_URL}}                       # Must be hardcoded or configured through GitHub variable, not secret
+          SSC_URL: ${{ steps.fortify-preflight.outputs.mode == 'ssc' && vars.SSC_URL || '' }}
           SSC_TOKEN: ${{secrets.SSC_TOKEN}}                # SSC CIToken; credentials should be configured through GitHub secrets
           SC_SAST_TOKEN: ${{secrets.SC_CLIENT_AUTH_TOKEN}} # ScanCentral SAST client_auth_token, required if SAST scan is enabled
           DEBRICKED_TOKEN: ${{secrets.DEBRICKED_TOKEN}}    # Debricked token, required if Debricked scan is enabled
